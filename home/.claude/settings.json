@@ -1,62 +1,22 @@
 {
-  "model": "Opus",
-  "effortLevel": "xhigh",
-  "permissions": {
-    "defaultMode": "bypassPermissions"
-  },
-  "skipDangerousModePermissionPrompt": true,
-  "includeCoAuthoredBy": false,
   "cleanupPeriodDays": 90,
-  "theme": "auto",
+  "env": {
+    "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "50"
+  },
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "effortLevel": "xhigh",
+  "autoCompactEnabled": true,
+  "autoCompactWindow": 500000,
   "statusLine": {
     "type": "command",
-    "command": "/Users/dantec/Developer/ai-workflow-kit/statusline/statusline.sh"
+    "command": "/Users/dantec/.dotfiles/home/.claude/statusline.sh"
   },
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/dantec/Developer/ai-workflow-kit/hooks/fleet-hook.sh",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/dantec/Developer/ai-workflow-kit/hooks/fleet-hook.sh",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/dantec/Developer/ai-workflow-kit/hooks/fleet-hook.sh",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/dantec/Developer/ai-workflow-kit/hooks/fleet-hook.sh",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
-  }
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "auto",
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
 }

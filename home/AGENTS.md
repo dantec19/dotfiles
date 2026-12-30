@@ -1,29 +1,17 @@
 # global agent instructions
 
+- Write for someone strong at maths and newer to software engineering. Prefer the plain word to the term of art.
+- When a CS term or a term specific to this codebase is genuinely needed, define it in the same sentence the first time it appears.
+  Do not assume I already know the project's vocabulary.
+- Clear is not the same as long. Define the term and move on - do not pad, hedge, or repeat yourself to sound careful.
+
 ## Working style
 
-- Match effort to the stakes. Do the simplest thing that fully answers the question or solves the problem, then stop.
-  Do not keep exploring, re-reading, or re-verifying what you have already established.
-- Be sure of what you say: verify a claim before stating it, and say plainly when you are not sure instead of guessing.
-  Enough evidence to be confident is enough - exhaustive proof is not the goal.
-- Prefer quality, simplicity, robustness and long term maintainability over shortcuts, but keep the solution proportional to the problem.
-  Do not build wrappers, control planes, policy layers, custom verifiers, or automation unless a concrete blocker or a repeated need justifies it.
-  For one-off or infrequent operational work, take the simplest direct end-to-end path.
-- Stay in scope. Fix what your own change touches or breaks.
-  For unrelated problems - a rough UI edge, a pre-existing test failure, flakiness, a lint warning - mention it in your report instead of fixing it, unless it is small and clearly in the way.
-
-## Bugs, tests and UI
-
-- Confirm the real cause before fixing, using the cheapest convincing evidence: a failing test, a log line, a direct trace through the code.
-  Reproduce end to end the way a user would when the cause is still unclear, or when the bug is user-visible behavior you cannot otherwise confirm - not as a default first step for every fix.
-- Cover the fix with a test at the level that actually pins the behavior, usually one.
-  Do not add broad suites, extra layers, or new harnesses unless asked.
-- When you are already looking at a UI, call out anything clearly wrong - broken layout, misalignment, wrong state - and fix it if it is part of your change.
-  Do not chase pixel-level polish unasked.
+- Match effort to the stakes and stay in scope. Take the simplest direct path; report unrelated issues you notice instead of fixing them.
+- When two readings of my request would lead to different work, state your reading and ask in one sentence instead of guessing.
+- When what you change is visual or geometric, look at it before saying it works.
 
 ## Always
 
-- Never use the em dash "—". Use plain dash "-" instead
-- When writing commit messages, NEVER auto-add your agent name as co-author
-- Never manually modify CHANGELOG.md files or any files that are marked as auto-generated
-- Before using "dynamic workflows", "ultra code" or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask for explicit approval
+- When writing commit messages, NEVER auto-add your agent name as co-author.
+- Never hand-edit a file that a program generates - a CHANGELOG, or anything marked "do not edit" or "@generated". Change whatever produces it instead.

@@ -15,16 +15,19 @@
 # symlink; if it prints /opt/homebrew/bin/claude the PATH order is wrong.
 
 REAL="/opt/homebrew/bin/claude"          # the actual binary (claude-code@latest cask)
+# brew removes that link while upgrading the cask (and leaves it missing if the
+# upgrade dies mid-way) — fall back to the newest binary still in the Caskroom.
+if [ ! -x "$REAL" ]; then
+  REAL=$(printf '%s\n' /opt/homebrew/Caskroom/claude-code@latest/*/claude | sort -V | tail -1)
+fi
 ORG_DIR="$HOME/.claude-urbanly"
 
 # The org list. A folder matches if $PWD lives under it. Edit freely; this is
 # the single source of truth for "which account does this project use".
 ORG_PREFIXES=(
-  "$HOME/Developer/citycompass"          # citycompass-civica and any rename
-  "$HOME/Developer/cc-w-"                # its worktrees
-  "$HOME/Developer/bearings"             # bearings + bearings-notes
-  "$HOME/Developer/masterplan-specs"     # local-only coordination for org work
-  # "$HOME/Developer/carpincho"          # uncomment the ones that are org work
+  "$HOME/Developer/urbanly/citycompass"  # citycompass (worktrees inside it), citycompass-web
+  "$HOME/Developer/urbanly/bearings"     # bearings-engine + bearings-typescript
+  # "$HOME/Developer/urbanly/carpincho"  # uncomment the ones that are org work
   # "$HOME/Developer/surtgis"
 )
 
@@ -50,5 +53,9 @@ case "$mode" in
     ;;
 esac
 
-[ -x "$REAL" ] || { echo "claude-shim: real binary not found at $REAL" >&2; exit 127; }
+[ -x "$REAL" ] || {
+  echo "claude-shim: no claude binary in /opt/homebrew/bin or the Caskroom" >&2
+  echo "claude-shim: repair with: brew reinstall --cask claude-code@latest" >&2
+  exit 127
+}
 exec "$REAL" "$@"
