@@ -25,6 +25,8 @@ in
   ];
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
+  # herdr and other brews: on PATH in scripts and agent shells too, not just interactive zsh
+  home.sessionPath = [ "/opt/homebrew/bin" ];
 
   programs.zsh = {
     enable = true;
@@ -43,8 +45,7 @@ in
       m = "git switch main";
       cc = "claude --dangerously-skip-permissions";
       co = "codex --full-auto";
-      fleet     = "~/Developer/ai-workflow-kit/bin/fleet -C ~/Developer/citycompass-civica";
-      fleet-map = "~/Developer/ai-workflow-kit/bin/fleet-map -C ~/Developer/citycompass-civica";
+      cx = "codex --dangerously-bypass-approvals-and-sandbox";
     };
   };
 
@@ -79,6 +80,8 @@ in
   home.file.".codex/AGENTS.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
   home.file.".config/opencode/AGENTS.md".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
+  home.file.".gemini/config/AGENTS.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
 
   # Two claude accounts: the shim at ~/.local/bin/claude routes by folder
